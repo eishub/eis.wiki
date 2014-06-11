@@ -226,7 +226,7 @@ Note the "ANYTHING NOT alternatives" notation which means that any terminal not 
 
     ParameterList ::= "[" [parameters] "]"
 
-When a path is converted into an `Identifier`, the initial and final double quote (") are removed. `Numerals` are attempted to parse with the Java `Integer.valueOf()` parser. If that succeeds the `Numeral` is set to the parsed integer. Otherwise the `Numeral` is parsed using `Double.valueOf()`. _TODO: SEEMS WE HAVE AN ISSUE HERE WE SHOULD LIKE AT_
+When a path is converted into an `Identifier`, the initial and final double quote (") are removed. `Numerals` are attempted to parse with the Java `Integer.valueOf()` parser. If that succeeds the `Numeral` is set to the parsed integer. Otherwise the `Numeral` is parsed using `Double.valueOf()`. _TODO: SEEMS WE HAVE AN ISSUE HERE WE SHOULD LOOK AT_
 
 ### Typical initialization sequence
 Most environments offer a panel to adjust all kind of settings, like the number of floors and cars (entities), properties of a car, simulation speed, etc. This typically results in the following mechanism:
