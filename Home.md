@@ -1,4 +1,4 @@
-# The Environment Interface Standard
+# Environment Interface Standard
 
 The environment interface standard (EIS) has been developed to facilitate connecting software agents to environments. Software agents typically are connected to an environment to control part of that environment. An example is a software agent that controls a bot in a game like Unreal Tournament _(we plan to make the code for this game available on eishub soon)_. There needs to be some [glue code](http://en.wikipedia.org/wiki/Glue_code) that allows the agent to send commands (called _actions_ in EIS) to the bot (also called a _controllable entity_ in EIS) and to receive information about the bot (called _percepts_ in EIS). EIS provides a _standardized_ way for providing that glue code. Because you want your agent to do something intelligent when it is connected to an entity, EIS has been developed with so-called [intelligent agents](http://en.wikipedia.org/wiki/Agent_environment#Agent_environments) in mind.
 
