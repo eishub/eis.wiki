@@ -20,9 +20,10 @@ Here we provide a step-by-step guide on how to create your own EIS-enabled envir
 
 Implementing an EIS environment consists of the following main steps:
 
-* Preparing Your Project Set Up.
+* [Preparing Your Project Set Up](PrepareProjectSetup).
+* [Create Environment Interface](CreateEnvironmentInterface)
 * ...
-* Share Your Environment with Others
+* [Create a Jar File](CreateJar)
+* [Share Your Environment with Others](ShareYourEnvironment)
 
-
-
+[Next](PrepareProjectSetup) [Home](Home)

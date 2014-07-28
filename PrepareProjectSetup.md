@@ -44,4 +44,4 @@ To be able to use the EIS framework, you need to make it available within your p
 
 The first section informs maven about the repository where it can locate EIS. The second section informs maven which library is needed from that repository.
 
-*Next*: [TODO: insert link to next page here]
+[Next](CreateEnvironmentInterface) [Outline](HowToGuide)
