@@ -16,6 +16,10 @@ This page provides an implementation guide for EISifying an environment. If you 
 
 ***
 
+## Get the Environment Interface Jar
+
+For developing an interface for your environment, you need the interface. You can find releases of the interface [here](https://github.com/eishub/eis/releases) or in [the maven repository on eishub](https://github.com/eishub/mvn-repo/tree/master/eishub/eis). Add the jar as a dependency to your environment project.
+
 ## Creating the `EnvironmentInterface` class
 
 The first step is to create a class called `EnvironmentInterface` that extends `EIDefaultImpl` as follows. Of course, you can change the name of this class if you like; but remember to also then modify `EnvironmentInterface` whenever you copy code snippets listed below.
