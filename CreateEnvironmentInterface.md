@@ -35,7 +35,37 @@ Now we need to implement a couple of methods; `init`, `reset`, `kill`. These met
 >         }
 >     }
 
-What happens here is that the `reset` method is called from within the `init` method. Since we simply want Hanoi to get to its starting position, we can call `reset` to achieve that.
+What happens here is that the `reset` method is called from within the `init` method. Since we simply want Hanoi to get to its starting position, we can call `reset` to achieve that. After that the game is in its starting position, we assign an entity named `entity` to the interface. We do this by creating a new `Entity` instance, which models a controllable entity (more about this in Step 6).
+
+>     public void reset(Map<String, Parameter> parameters)
+>            throws ManagementException {
+> 
+>         // Build the world based on the provided parameters.
+>         List<Integerstart = new ArrayList<Integer>();
+>         Parameter p = parameters.get("discs");
+> 
+>         // Prepare game initialisation data.
+>
+>         // ... [Parameters are being processed here, see the original file].
+> 
+>         // Instantiate the game.
+>         if (game == null) {
+>             game = new Towers("Hanoi Towers Game", start);
+>         } else {
+>             game.reset(start);
+>         }
+> 
+>         // Make the game-window visible.
+>         game.setVisible(true);
+> 
+>         setState(EnvironmentState.PAUSED);
+>     }
+
+The `reset` function reads out the Parameters, which might influence the setup of the game. For the sake of clarity, we've left that specific part out from the guide (you can see it in the Hanoi repository). After everything is set, the data is passed to the constructor of the game (a new instance of `Tower` is made).
+
+**NB:** Please note how the new `Towers` instance is being assigned to a private variable called `game`. This allows the interface to easily perform actions within the game instance. 
+
+**Caution: It's important to set the state of the Environment to PAUSED at the end, the environment should not yet start before the Observers have been attached. Whenever the environment starts too soon, errors might occur.**
 
 ### Step 6: Create Controllable Entities
 
