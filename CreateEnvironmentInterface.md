@@ -21,6 +21,7 @@ First make sure that the class `HanoiInterface` extends `AbstractEnvironment`. Y
 >         // Methods and stuff go here.
 >     }
 
+#### The first methods to implement
 Now we need to implement a couple of methods; `init`, `reset`, `kill`. These methods control the actual Environment. `init` is used to start the Interface for the first time. It should perform all actions required to set=up an environment, and register the entities to it. `reset` should reset the environment to a start-state (think of resetting a level in a game). At last, there's the `kill` method which handles the killing of the interface. We will illustrate the use of these methods using the Hanoi interface.
 
 >     public void init(Map<String, Parameter> parameters) throws ManagementException {
@@ -66,6 +67,56 @@ The `reset` function reads out the Parameters, which might influence the setup o
 **NB:** Please note how the new `Towers` instance is being assigned to a private variable called `game`. This allows the interface to easily perform actions within the game instance. 
 
 **Caution: It's important to set the state of the Environment to PAUSED at the end, the environment should not yet start before the Observers have been attached. Whenever the environment starts too soon, errors might occur.**
+
+Another important method is the `kill` method; this method handles the event in which the Interface must be killed. This can be exiting the game, a click on the kill button in the IDE running the Interface, etc. In this method you most likely want to take care of closing the (optional) GUI, and closing down all other elements of the environment. An example is shown below (for the Hanoi game);
+
+>     @Override
+>     public void kill() throws ManagementException {
+>         if (game != null) {
+>             game.removeAll();
+>             gui = null;
+>             game = null;
+>         }
+>         setState(EnvironmentState.KILLED);
+>     }
+
+The most important step here is to set the state of the Environment to killed. This should be the last action to execute. Close the GUI / environment before setting the state to killed.
+
+#### Additional methods to implement
+Since we're extending `AbstractEnvironment` we need to implement two additional methods; `isSupportedByEnvironment` and `isSupportedByType`. These two methods can (for example) be implemented as following;
+
+>     /**
+>      * Returns true if the action is supported by the environment.
+>      *
+>      * @return true if the action is supported by the environment
+>      */
+>     @Override
+>     protected boolean isSupportedByEnvironment(Action action) {
+>         if (action.getName().equals("move") && action.getParameters().size() == 2) {
+>             return true;
+>         }
+>         if (...) {
+>             return true;
+>         }
+>         return false;
+>     }
+
+Basically what this method does, is defining what actions are supported within the Environment. In other words; it defines whether triggering a specific action (for instance, `move`) could be understood (and executed) by the environment. In the case of this example, we can see that we have one action specified, named `move`. We also see that there's another check on the size of the Parameters. This way it is ensured that upon execution of `move`, two Parameters are present.
+
+*Please note: it's not required to use the same structure as in the example. Main points is to return `true` whenever an `Action` is supported, and false otherwise.* 
+
+The last method is `isSupportedByType`. In the case of Hanoi, this simply returns the result of the `isSupportedByEnvironment` method. However, there might be situations in which the type of an Entity determines the availability of an Action. An example is given below (from the carriage environment on eishub);
+
+>     @Override
+>     public boolean isSupportedByType(Action action, String type) {
+>         if (type.equals("robot") &&  action.getName().equals("push")) {
+>             return true;
+>         }
+>         if (...) {
+>             return true;
+>         }
+>         return false;
+>     }
 
 ### Step 6: Create Controllable Entities
 
