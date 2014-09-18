@@ -134,6 +134,7 @@ We start by creating a new class for the Entity, we will name it `Entity` but an
 
 We pass the environment instance to the Entity, (seen before in step 5) so that we can easily call the methods that are available within the environment.
 
+#### Percepts
 Now we need to define what information can be send / perceived from the environment. This information will become available to your agent platform through Percepts.
 >     @AsPercept(name = "disc", multiplePercepts = true, multipleArguments = true)
 >     public List<List<Integer>> discs() {
@@ -156,4 +157,20 @@ The example above collects all data from the current discs in the Hanoi environm
 - `multiplePercepts`: indicating whether this percept consists out of multiple (separate) percepts, or a single percept. 
 - `multipleArguments`: indicating whether this percept has multiple arguments in it.
 
-A percept can return (...)
+A percept can return several types of data. Most standard Java types are supported, like `int`, `String`, `float`, etc. If they're not supported you can add support for them manually. An example of a really simple percept is shown below;
+
+>     @AsPercept(name = "pins")
+>     public int pins() { return game.getPins().length; }
+
+#### Actions
+In a similar way we define the actions available to the agents. Actions can change the state of the Environment.
+>     @AsAction(name = "move")
+>     public void moveDisc(int disc, int to) {
+>
+>         // Perform checks..
+>
+>         // Execute actual command.
+>         game.moveDisc(disc, to);
+>     }
+
+The `name` attribute within the annotation defines the name of the action as it is available to the agents. The parameters of the method define what information should be provided in order to perform the action. Make sure to check for all possible conditions (invalid parameters etc.) in order to avoid Exceptions.
