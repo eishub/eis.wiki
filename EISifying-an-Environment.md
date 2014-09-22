@@ -16,15 +16,32 @@ This page provides an implementation guide for EISifying an environment. If you 
 
 ***
 
-## Creating the `EnvironmentInterface` class
+## Get the Environment Interface Jar
 
-The first step is to create a class called `EnvironmentInterface` that extends `EIDefaultImpl` as follows. Of course, you can change the name of this class if you like; but remember to also then modify `EnvironmentInterface` whenever you copy code snippets listed below.
+For developing an interface for your environment, you need the interface. You can find releases of the interface [here](https://github.com/eishub/eis/releases) or in [the maven repository on eishub](https://github.com/eishub/mvn-repo/tree/master/eishub/eis). Add the jar as a dependency to your environment project. This should something similar to this;
 
-Insert the following code into the `EnvironmentInterface` class:
+    <dependencies>
+        <dependency>
+            <groupId>eishub</groupId>
+            <artifactId>eis</artifactId>
+            <version>0.4</version>
+        </dependency>
+
+        ...
+        
+    </dependencies>
+
+Maven is able to download all of your dependencies automatically. Most clients offer the option 'Download Sources', which will download the JAR files of all the dependencies known. Keep in mind that EIS is *not* hosted in the central Maven repository.
+
+## Creating the `TestInterface` class
+
+The first step is to create a class called `TestInterface` that extends `AbstractEnvironment` as follows. Of course, you can change the name of this class if you like; but remember to also then modify `TestInterface` whenever you copy code snippets listed below. We kindly ask you to not use something like `Environment` in the name of your classes, this will prevent us from having long and unclear naming.
+
+Insert the following code into the `TestInterface` class:
 
     import eis.*;
 
-    public class EnvironmentInterface extends EIDefaultImpl [implements XXX] {
+    public class TestInterface extends AbstractEnvironment [implements XXX] {
 
         variables ...
         
@@ -33,7 +50,7 @@ Insert the following code into the `EnvironmentInterface` class:
         /* Support functions */
         ...
 
-        /* EIS v0.3 interface functions */
+        /* EIS v0.4 interface functions */
         ...
 
     }
@@ -45,15 +62,55 @@ The variables refer to private variables of the interface that typically manage 
 
 ## Percepts
 
-The implementation of the `getAllPerceptsFromEntity(String entity)` method requires the construction of percepts. An EIS percept can be constructed as follows: `new Percept(<predicate-name>, <par1>, ...)` where `<par1>` etc. can be an EIS `Numeral`, `Identier`, `Function`, or `ParameterList`. For example,
+As of EIS v0.4 Percepts can be handled easily using EIS2Java. EIS2Java enables you to use annotations to define your Percepts. To improve readibility and maintainability you might want to create a seperate `Entity` class. The `Entity` should be able to access to control the Environment, so you will need to hook them to eachother somewhere. In the snippet below the Environment itself was provided to the constructor of the `Entity`.
 
-    new Percept("on", new Identifier("a"), new Identifier("b"))
+    public class Entity {
+        
+        private <classname> model;
+        
+        [other variables]
 
-creates a percept `on(a,b)`.
+        /**
+         * Constructor method.
+         */
+        public Entity(<classname> model) { this.model = model; }
 
-**Notes**:
- * EIS identifiers can return any string. As in various knowledge representation technologies certain subsets of strings have different meanings, we have to perform special operations to allow for various values returned by Identifier. For example, in Prolog any string that starts with an upper case is considered to be a variable; to convert this into a string in Prolog we have to put quotes around the value of the identifier. Often this is not what you want, and we therefore mention here that it is often useful to convert string values such that they start with lower case using the `toLowerCase()` method.
- * When using EIS types, the method `getValue()` should be called to obtain the associated value for a basic type, i.e. for an `Identifier` a string is returned, and for `Numeral` the Java type `Number` is returned. For `Function` use the methods `getName()` to get the name of the function (a String), and `getParameters()` to retrieve a linked list of parameters. Finally, for `ParameterList` use the method `iterator()` to iterate over the parameters in the list. Whatever you do, do not use the `toString()` or `toProlog()` methods to implement e.g. action methods for actions associated with the environment nor in other methods, except when you need to display XML (`toString()`) or Prolog (`toProlog()`) output on a screen.
+        [percepts/actions/other methods here]
+    }
+
+If we now want to send information from the contrallable `Entity` through Percepts, we need to define a new Percept. Every cycle of the Agent platform, all the information will be gathered and send through Percepts.
+
+    /**
+     * Percept: Example, Sends a bunch of numbers.
+     */
+    @AsPercept(name = "nums", multiplePercepts = true, multipleArguments = true)
+    public List<List<Integer>> nums() {
+        
+        // Resulting list.
+        List<List<Integer>> list = new ArrayList<List<Integer>>();
+
+        [ ... fill the lists with information ...]
+
+        // Return the list with information
+        return list;
+    } 
+
+**Caution:** Be really carefull when you add data to your lists. Always make sure `NullPointerException` can't occur (by testing the values before adding them for instance). Uncautious use can cause your Interface to break. 
+
+The Annotation `AsPercept` works as follows;
+
+- `name` defines the name of the percept.
+- `multiplePercepts` indicates that multiple Percepts will be generated within the method.
+- `multipleArguments` indicates that the Percept(s) will have multiple arguments.
+
+The last 2 options are `false` by default. The snippet above could result in multiple percepts all with multiple arguments. To visualize this a bit;
+
+    nums( 1, 3 )
+    nums( 6, 8 )
+    nums( 6, 0 )
+    .. 
+ 
+You can also choose to send only a single value, in that case you will need to change the signature of the method accordingly to return only an `int`, `String`, etc. These lists will be converted as needed by EIS2Java, which supports most common datatypes.
 
 ## The `getState` Method
 You must call `setState(EnvironmentState.XX)` to switch to another running state. Failure to do so may cause an agent platform to assume that an environment is in a different state than it actually is.
@@ -62,69 +119,25 @@ In some environments the environment state can only be polled, but no event/noti
 
 ## Actions
 
-EIS v0.3 expects to receive a call `performEntityAction(entity, action)` if an agent wants to perform an action. It is up to the interface implementation to handle this request to perform an action. The `performEntityAction` method must return a `Percept`. Percepts may be used to return information that is obtained as a result of performing the action.
-
-In case an environment specifies quite a few actions, we recommend to introduce an enumeration for the set of actions. For example, for the Wumpus Environment _TODO: ADD LINK; WILL BE MOVED TO EISHUB SOON_
-
-    enum WumpusAction {
-        FORWARD, GRAB, SHOOT, CLIMB, TURN, UNKNOWN;
-        static WumpusAction toKey(String act) {
-            try {
-                return valueOf(act.toUpperCase());
-            } catch (Exception ex) {
-                return UNKNOWN;
-            }
-        }
+As of EIS v0.4 you can specify actions available to the Environment using Annotations. Again, it might be useful to put the Actions, together with the Perepts, in a seperate `Entity` class. An example is shown below;
+    
+    /**
+     * Action: Example, provides the ability to execute an action.
+     */ 
+    @AsAction(name = "doSomething")
+    public void doSomething() {
+        model.executeAssociatedAction();
     }
 
-This allows for a simple implementation of the `performEntityAction` method for the Wumpus environment:
+To supply arguments you can specify them in the signature of your method.
 
-    protected Percept performEntityAction(String entity, Action action) throws ActException {
-        try {
-            switch (WumpusAction.toKey(action.getName()) {
-            case CLIMB: 
-            ....
-            break;
-            ...
-            }
-        } catch (RuntimeException e) {
-        .. see below..
-        }
-    }
+**Caution:** Make sure to verify all conditions to execute an action are met. 
 
-Along with this, you have to supply a few extra methods: `isSupportedByEntity(action,entity)`, `isSupportedByEnvironment(action)` and `isSupportedByType(action,type)`.
-
-For the Wumpus environment, for example, we use:
-
-    @Override
-    protected boolean isSupportedByEntity(Action action, String entity) {
-        return WumpusAction.toKey(action.getName()) != WumpusAction.UNKNOWN;
-    }
-
-Another example could look like:
-
-    @Override  
-    protected boolean isSupportedByEnvironment(Action action) {
-        ....
-        case TALK:
-           return airpressure() > 0;
-        ....
-    }
- 
-    @Override
-    protected boolean isSupportedByType(Action action, String type) {
-        ....
-        case WALK:
-            return number_of_legs() > 0;
-    }
-
-### Throwing Exceptions from `performEntityAction`
-
-`performEntityAction` expects you to take special care of exceptions.
+### Throwing Exceptions from an Action
 
 1. Do not throw any `RuntimeException` (eg, `NullpointerException`, `ThreadDeathException`, etc), because otherwise EIS will throw an `AssertionError`. Therefore catch all `RuntimeExceptions` with this wrapper
 
-    performEntityAction() {
+    public void doSomething() {
         try {
             ....
         } catch (RuntimeException e) {
@@ -183,7 +196,6 @@ We recommend to define an `InitKey` enumeration, like this:
 	        return UNKNOWN;
 	    }
 	}
-    }
 
 and use this code fragment to determine how to unwrap the keys in the `init()` method
 
@@ -248,10 +260,10 @@ Whenever an entity such as a bot in a game or gripper in, e.g., the Blocks World
 
 ## Release Version of EIS
 
-The method `requiredVersion` should be implemented as follows (assuming that EIS v0.3 is used):
+The method `requiredVersion` should be implemented as follows (assuming that EIS v0.4 is used):
 
     public String requiredVersion() {
-	return "0.3";
+	return "0.4";
     }
 
 ## Environment Name
