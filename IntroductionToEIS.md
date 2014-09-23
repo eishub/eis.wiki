@@ -7,6 +7,18 @@ In order to create your own interface, it's important to understand the basics o
 - **Entity**: an controllable Entity is an 'object' that can be controlled in the Environment. The object can (normally) 'sense' what is happening (changes to the Environment) and it can perform actions in that Environment (in order to change it). An example would be a (controllable) character in a game or the gripper in the blocksworld (see [eishub/blocksworld](http://www.github.com/eishub/blocksworld)).
 - **Agent**: an agent is a computer program that's able to make decisions on what to do. They can respond to changes in the Environment, interact with other agents, pursue goals over time, etc. An agent can control an Entity in the Environment. Information received from the Environment can be returned to the agent through the Entity again, and the agent can use the information to make a new decision.
 
+### Environment states
+An environment can be in several states (defined in [`eis.iilang.EnvironmentState`](http://www.github.com/eishub/eis/blob/master/eis/src/main/java/eis/iilang/EnvironmentState.java)), we will discuss them briefly below;
+
+- **INITIALIZING**; this state is used when the Environment is being launched. The environment isn't ready to start (yet). 
+- **RUNNING**; this state is used when the Environment is completely launched, information is flowing and actions can be performed (depending on the circumstances in the environment that is).
+- **PAUSED**; this state indicates that the Environment is 'frozen'. No new actions will be performed until the environment is resumed (transition to the RUNNING state).
+- **KILLED**; this state is used when the Environment is closed / terminated. No new actions can be performed, and there won't be any new information to process. Unless PAUSED, this is a *final* state, you can only launch the Environment again by restarting the whole process.
+
+The state transitions are possible in the following directions;
+
+![State transitions between Environment States](http://yuml.me/ca552e8c)
+
 ### How to use an Environment Interface?
 So, what does an Environment Interface (EI) actually do? The EI is meant to connect an Agent platform (for instance [GOAL](http://ii.tudelft.nl/trac/goal)) to an environment. The EI defines what actions can be performed by an agent, and it handles the information flow from the Environment to the agents. By standardizing this EI you can easily switch to another Agent platform without having to rebuild the entire EI. If the agent is EI compatible it can be replaced with not too much effort.
 
