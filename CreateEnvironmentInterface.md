@@ -1,4 +1,4 @@
-## Create Environment Interface
+## Creating your own Environment Interface
 
 ### Step 4: Create EIS Interface Package
 We now will create a package within our project that contains all classes for the interface. It might be useful to choose the name of the package in such a way that it is clear that it contains the interface classes. Within this package we will create the 'main' class of the interface, and several classes for controllable entities. For instance we could name the package for the Hanoi interface `hanoiei`.
@@ -174,3 +174,5 @@ In a similar way we define the actions available to the agents. Actions can chan
 >     }
 
 The `name` attribute within the annotation defines the name of the action as it is available to the agents. The parameters of the method define what information should be provided in order to perform the action. Make sure to check for all possible conditions (invalid parameters etc.) in order to avoid Exceptions.
+
+[Next](CreateJar) // [Outline](HowToGuide)

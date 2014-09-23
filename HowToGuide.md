@@ -1,4 +1,4 @@
-# Creating your own Environment Interface
+## Creating your own Environment Interface
 
 There are many systems out there that are just waiting to be eisified and become an environment for your software agents to play in. Think of anything you would like to connect an agent to so that it gains control over it: bots or non-player characters in a game, entities in a simulator, real robots, web-based systems, mobile apps, etc.
 
@@ -20,11 +20,11 @@ Here we provide a step-by-step guide on how to create your own EIS-enabled envir
 
 Implementing an EIS environment consists of the following main steps:
 
+* [Introduction to EIS](IntroductionToEIS)
 * [Preparing Your Project Set Up](PrepareProjectSetup).
 * [Create Environment Interface](CreateEnvironmentInterface)
-* ...
 * **TODO**: note somewhere that you need to think about a user closing a(n environment) window and what should happen in that case with the agent connection. Also, it is very user-friendly to add code that remembers environment window positions and size (to avoid having a user to do this again and again when an environment is launched.)
 * [Create a Jar File](CreateJar)
 * [Share Your Environment with Others](ShareYourEnvironment)
 
-[Next](PrepareProjectSetup) [Home](Home)
+[Next](PrepareProjectSetup) // [Home](Home)

@@ -42,4 +42,4 @@ You'll need to replace `eisinterface.helloworldinterface` with the respective pa
 
 By running maven on this project, `mvn install`, it will generate the required jar file. This can be used to connect your agents to your environment.
 
-[Next](ShareYourEnvironment) [Outline](HowToGuide)
+[Next](ShareYourEnvironment) // [Outline](HowToGuide)
