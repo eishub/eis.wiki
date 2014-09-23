@@ -4,6 +4,23 @@
 In order to create your own interface, it's important to understand the basics of what an Environment Interface is and does. We will discuss some terms below;
 
 - **Environment**: examples of Environments are games, rooms, etc. Everything that can be observed/controlled by something can be classified as being an Environment. 
-- **Entity**: an controllable Entity is an 'object' that can be controlled in the Environment. The object can (normally) 'sense' what is happening (changes to the Environment) and it can perform actions in that Environment (in order to change it). An example would be a (controllable) character in a game or 
+- **Entity**: an controllable Entity is an 'object' that can be controlled in the Environment. The object can (normally) 'sense' what is happening (changes to the Environment) and it can perform actions in that Environment (in order to change it). An example would be a (controllable) character in a game or the gripper in the blocksworld (see [eishub/blocksworld](http://www.github.com/eishub/blocksworld)).
+- **Agent**: an agent is a computer program that's able to make decisions on what to do. They can respond to changes in the Environment, interact with other agents, pursue goals over time, etc. An agent can control an Entity in the Environment. Information received from the Environment can be returned to the agent through the Entity again, and the agent can use the information to make a new decision.
+
+### How to use an Environment Interface?
+So, what does an Environment Interface (EI) actually do? The EI is meant to connect an Agent platform (for instance [GOAL](http://ii.tudelft.nl/trac/goal)) to an environment. The EI defines what actions can be performed by an agent, and it handles the information flow from the Environment to the agents. By standardizing this EI you can easily switch to another Agent platform without having to rebuild the entire EI. If the agent is EI compatible it can be replaced with not too much effort.
+
+The image below gives an overview of what is described above;
+
+![Overview of EI](http://yuml.me/e2f8fdee)
+ 
+The dashed lines indicate actions / decisions, the solid lines indicate the flow of information.
+
+### Receiving information
+An environment can provide the agent platform with additional information about the current state of the environment. The environment sends its information using so called '**Percepts**' through the Environment Interface to the agent platform. This could be any kind of information; like indicating that some functionality is unavailable at the moment, to indicate an change in the environment, etc. Percepts are processed by the agent platform after they're forwarded by the EI.
+
+### Performing an Action
+The environment can be changed / influenced by executing actions. The Entities executing the actions are being controlled by the agent(s). An agent decides what action has to be performed with the current knowledge, and passes this to the EI, which in turn requests the Entity to perform the actual action. This could result in some Percepts about the changes in the environment. 
+
 
 [Next](CreateEnvironmentInterface) // [Outline](HowToGuide)
