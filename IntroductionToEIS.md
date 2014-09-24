@@ -36,7 +36,7 @@ An environment can be in several states (defined in [`eis.iilang.EnvironmentStat
 - **PAUSED**; this state indicates that the Environment is 'frozen'. No new actions will be performed until the environment is resumed (transition to the RUNNING state).
 - **KILLED**; this state is used when the Environment is closed / terminated. No new actions can be performed, and there won't be any new information to process. Unless PAUSED, this is a *final* state, you can only launch the Environment again by restarting the whole process.
 
-The state transitions are possible in the following directions;
+In the Default EIS implementation the state transitions are allowed in the following directions:
 
 ![State transitions between Environment States](http://yuml.me/ca552e8c)
 
