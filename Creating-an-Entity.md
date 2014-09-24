@@ -46,9 +46,9 @@ A percept can return several types of data. Most standard Java types are support
 #### filter types
 All percepts can get a filter. The primary use of a percept filter is to reduce the amount of percepts that the agent receives. Particularly, to filter out percepts that stay the same over long periods of time. The following filter types are available:
 
- * ALWAYS: Return all percepts always. This is the default filter setting of percepts.
- * ONCE: Return all percepts only the first time that the agent asks for its percepts.
- * ON_CHANGE: Return only the percepts if something in the percepts changed. Return an empty list if nothing changed
+ * **ALWAYS**: Return all percepts always. This is the default filter setting of percepts.
+ * **ONCE**: Return all percepts only the first time that the agent asks for its percepts.
+ * **ON_CHANGE**: Return only the percepts if something in the percepts changed. Return an empty list if nothing changed
  * ON_CHANGE_NEG: Return only the newly appeared percepts, plus not(p) for all percepts that disappeared.
 
 ### Actions
