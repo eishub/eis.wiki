@@ -51,6 +51,31 @@ All percepts can get a filter. The primary use of a percept filter is to reduce 
  * **ON_CHANGE**: Return only the percepts if something in the percepts changed. Return an empty list if nothing changed
  * **ON_CHANGE_NEG**: Return only the newly appeared percepts, plus not(p) for all percepts that disappeared.
 
+To determine of a percept object is changed, the raw percept object (before translation, see below) is compared with the previous percept object. 
+
+Regarding filtering, every percept object coming from an @asPercept, so also 'multiple' percept is viewed as a single object (a list with percept objects). So if you pass a list of objects and one element of that list changes, the whole list is considered as changed.
+
+#### percept <-> object translation
+eis2java has a higher abstraction mechanism on top of the basic eis.iilang structure.
+
+in contrast with the EnvironmentInterfaceStandard, eis2java provides java-typed objects in its interface. To give an example: 
+ * on the EIS interface layer we can have a percept on('a','b') as an eis.iilang object. 'on' is an eis.iilang.Function and the Parameters are eis.iilang.identifiers 'a' and 'b'.
+ * On the eis2java layer we could have a java object of class 'on' with two class fields, say String below; String ontop; The @AsPercept can directly return such an 'on(a,b)' java class object.
+
+To pass objects back and forth through eis2java, percept objects have to be translated into eis.iilang.Parameter objects. When percepts go from EIS to the Agent, we have to translate an  object to parameter. When an action goes from an Agent to EIS we have to translate from Parameter to Object.
+
+eis2java determines automatically which translators are needed. To do this, it uses introspection to determine the parameters required for the @AsAction function, and it can determine directly from the objects coming out of the @AsPercept functions. 
+
+Translation between percept and object is done by Java2Parameter and Parameter2Java. A translator-factory is available to manage translations: eis2java.translation.Translator. 
+
+A number of translators are provided by EIS: Boolean, Char, Double, Float, integer, Long, Number, Short, String. 
+
+If you want to use other percept objects, you need to do a few things
+ * create a class T representing your percept object
+ * this class must **properly implement equals**. This is because the percept filter (see above) uses this directly on percepts objects to check percept changes.
+ * create translators: a Java2Parameter<T> and a Parameter2Java<T> that translates between eis.iilang objects and objects of type T
+ * register these translators with the eis2java.translation.Translator. Usually this is done in a static code block in your Entity.
+
 ### Actions
 In a similar way we define the actions available to the agents. Actions can change the state of the Environment.
 >     @AsAction(name = "move")
