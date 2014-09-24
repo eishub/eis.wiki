@@ -25,6 +25,8 @@ First make sure that the class `HanoiInterface` extends `AbstractEnvironment`. Y
 #### The first methods to implement
 Now we need to implement a couple of methods; `init`, `reset`, `kill`. These methods control the actual Environment. `init` is used to start the Interface for the first time. It should perform all actions required to set=up an environment, and register the entities to it. `reset` should reset the environment to a start-state (think of resetting a level in a game). At last, there's the `kill` method which handles the killing of the interface. We will illustrate the use of these methods using the Hanoi interface.
 
+Here's a typical init implementation. Notice that the Entity class is not yet created so you will get an error at this point.
+
 >     public void init(Map<String, Parameter> parameters) throws ManagementException {
 >         // Prepare the game.
 >         reset(parameters);
