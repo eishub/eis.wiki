@@ -21,13 +21,6 @@ The connections are as follows
  * from EIS to the Agent Platform: to report about new or killed agents, and state changes.
  * from EIS to Agent: to report agents about new percepts.
 
-There are three ways to implement perceiving in an agent:
- 1. passive sensing, where the Agent calls getAllPercepts to get the entity's current percepts
- 2. active sensing, where the Agent first has to execute an action to trigger/enable/aim a sensor
- 3. automatic sensing, where the entity triggers callbacks to an agent actively
-
-Passive sensing is the most common form used in environments.  
-
 ### Environment states
 An environment can be in several states (defined in [`eis.iilang.EnvironmentState`](http://www.github.com/eishub/eis/blob/master/eis/src/main/java/eis/iilang/EnvironmentState.java)), we will discuss them briefly below;
 
@@ -41,11 +34,18 @@ In the Default EIS implementation the state transitions are allowed in the follo
 ![State transitions between Environment States](http://yuml.me/ca552e8c)
 
 
-### Receiving information
-An environment can provide the agent platform with additional information about the current state of the environment. The environment sends its information using so called '**Percepts**' through the Environment Interface to the agent platform. This could be any kind of information; like indicating that some functionality is unavailable at the moment, to indicate an change in the environment, etc. Percepts are processed by the agent platform after they're forwarded by the EI.
+### Perceiving
+An environment can provide the Agent with information that the entity can get from the environment. The environment sends its information using so called '**Percepts**' through the Environment Interface to the Agent. This could be any kind of information; like the current position of the entity, artefacts that the entity can see from its current position, etc.
 
-### Performing an Action
-The environment can be changed / influenced by executing actions. The Entities executing the actions are being controlled by the agent(s). An agent decides what action has to be performed with the current knowledge, and passes this to the EI, which in turn requests the Entity to perform the actual action. This could result in some Percepts about the changes in the environment. 
+There are three ways to implement the perceiving process in the entity:
+ 1. passive sensing, where the Agent calls getAllPercepts to get the entity's current percepts
+ 2. active sensing, where the Agent first has to execute an action to trigger/enable/aim a sensor
+ 3. automatic sensing, where the entity triggers callbacks to an agent actively
+
+Passive sensing is the most common form used in environments. 
+
+### Acting
+The entity can affect its environment by executing actions. The Agent controls the entity's action through an executeAction call to the entity. So the agent decides what action has to be performed with the current knowledge, and passes this to the entity. This could result in some Percepts about the changes in the environment. Notice that the action requested by the agent can be 'high level', for example 'go to the bath room', and that the entity then executes a list of lower-level actions such as path planning the route to the bath room, navigating around new obstacles, opening doors etc.
 
 
 [Next](CreateEnvironmentInterface) // [Outline](HowToGuide)
