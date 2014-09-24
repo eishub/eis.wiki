@@ -27,4 +27,4 @@ Implementing an EIS environment consists of the following main steps:
 * [Create a Jar File](CreateJar)
 * [Share Your Environment with Others](ShareYourEnvironment)
 
-[Next](PrepareProjectSetup) // [Home](Home)
+[Next](IntroductionToEIS) // [Home](Home)
