@@ -23,6 +23,7 @@ Implementing an EIS environment consists of the following main steps:
 * [Introduction to EIS](IntroductionToEIS)
 * [Preparing Your Project Set Up](PrepareProjectSetup).
 * [Create Environment Interface](CreateEnvironmentInterface)
+* [Create an Entity](Creating-an-Entity)
 * **TODO**: note somewhere that you need to think about a user closing a(n environment) window and what should happen in that case with the agent connection. Also, it is very user-friendly to add code that remembers environment window positions and size (to avoid having a user to do this again and again when an environment is launched.)
 * [Create a Jar File](CreateJar)
 * [Share Your Environment with Others](ShareYourEnvironment)
