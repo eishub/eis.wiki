@@ -1,6 +1,5 @@
 ## Creating your own Environment Interface
-This section describes how you can create up a new EIS environment interface from scratch, using GIT, maven and Eclipse.
-The main goal is to get a java project that has the latest eis.jar in its dependencies, and to implement the EnvironmentInterfaceStandard interface. We recommend to use the eis.eis2java interface that uses annotations to handle percept and action calls.
+
 
 ### Step 4: Create EIS Interface Package
 We now will create a package within our project that contains all classes for the interface. It might be useful to choose the name of the package in such a way that it is clear that it contains the interface classes. Within this package we will create the 'main' class of the interface, and several classes for controllable entities. For instance we could name the package for the Hanoi interface `hanoiei`.
