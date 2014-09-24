@@ -40,14 +40,6 @@ In the Default EIS implementation the state transitions are allowed in the follo
 
 ![State transitions between Environment States](http://yuml.me/ca552e8c)
 
-### How to use an Environment Interface?
-So, what does an Environment Interface (EI) actually do? The EI is meant to connect an Agent platform (for instance [GOAL](http://ii.tudelft.nl/trac/goal)) to an environment. The EI defines what actions can be performed by an agent, and it handles the information flow from the Environment to the agents. By standardizing this EI you can easily switch to another Agent platform without having to rebuild the entire EI. If the agent is EI compatible it can be replaced with not too much effort.
-
-The image below gives an overview of what is described above;
-
-![Overview of EI](http://yuml.me/e2f8fdee)
- 
-The dashed lines indicate actions / decisions, the solid lines indicate the flow of information.
 
 ### Receiving information
 An environment can provide the agent platform with additional information about the current state of the environment. The environment sends its information using so called '**Percepts**' through the Environment Interface to the agent platform. This could be any kind of information; like indicating that some functionality is unavailable at the moment, to indicate an change in the environment, etc. Percepts are processed by the agent platform after they're forwarded by the EI.
