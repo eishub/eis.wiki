@@ -48,4 +48,4 @@ Passive sensing is the most common form used in environments.
 The entity can affect its environment by executing actions. The Agent controls the entity's action through an executeAction call to the entity. So the agent decides what action has to be performed with the current knowledge, and passes this to the entity. This could result in some Percepts about the changes in the environment. Notice that the action requested by the agent can be 'high level', for example 'go to the bath room', and that the entity then executes a list of lower-level actions such as path planning the route to the bath room, navigating around new obstacles, opening doors etc.
 
 
-[Next](CreateEnvironmentInterface) // [Outline](HowToGuide)
+[Next](PrepareProjectSetup) // [Outline](HowToGuide)
