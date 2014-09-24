@@ -121,5 +121,9 @@ The last method is `isSupportedByType`. In the case of Hanoi, this simply return
 >         return false;
 >     }
 
+### Handling environment windows
+If your environment creates windows, special care should be taken when the user clicks the close button of the window. First of all, **do not exit the JVM**. Exiting the JVM will also kill the agent platform if that happens to be running on the same JVM as your environment. Second, make sure you properly close down the environment including switching to the KILLED state, closing the windows and taking care of multi-threading. 
+
+Also, if your environment uses windows, it is considered user friendly to remember environment window positions and size (to avoid having a user to do this again and again when an environment is launched.)
 
 [Next](Creating-an-Entity) // [Outline](HowToGuide)
