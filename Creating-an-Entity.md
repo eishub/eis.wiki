@@ -55,10 +55,26 @@ To determine of a percept object is changed, the raw percept object (before tran
 
 Regarding filtering, every percept object coming from an @asPercept, so also 'multiple' percept is viewed as a single object (a list with percept objects). So if you pass a list of objects and one element of that list changes, the whole list is considered as changed.
 
-#### percept <-> object translation
-eis2java has a higher abstraction mechanism on top of the basic eis.iilang structure.
 
-in contrast with the EnvironmentInterfaceStandard, eis2java provides java-typed objects in its interface. To give an example: 
+
+### Actions
+In a similar way we define the actions available to the agents. Actions can change the state of the Environment.
+>     @AsAction(name = "move")
+>     public void moveDisc(int disc, int to) {
+>
+>         // Perform checks..
+>
+>         // Execute actual command.
+>         game.moveDisc(disc, to);
+>     }
+
+The `name` attribute within the annotation defines the name of the action as it is available to the agents. The parameters of the method define what information should be provided in order to perform the action. Make sure to check for all possible conditions (invalid parameters etc.) in order to avoid Exceptions.
+
+
+## Translation between eis.iilang and java.object
+As you may have noticed, eis2java adds an abstraction mechanism on top of the basic eis.iilang structure. In contrast with the EnvironmentInterfaceStandard, eis2java provides java-typed objects in its interface. You saw this already where we wrote as action `moveDisc(int disc, int to)` rather than `moveDisk(Identifier disk, Identifier to)`.
+
+To give an example: 
  * on the EIS interface layer we can have a percept on('a','b') as an eis.iilang object. 'on' is an eis.iilang.Function and the Parameters are eis.iilang.identifiers 'a' and 'b'.
  * On the eis2java layer we could have a java object of class 'on' with two class fields, say String below; String ontop; The @AsPercept can directly return such an 'on(a,b)' java class object.
 
@@ -75,18 +91,5 @@ If you want to use other percept objects, you need to do a few things
  * this class must **properly implement equals**. This is because the percept filter (see above) uses this directly on percepts objects to check percept changes.
  * create translators: a Java2Parameter<T> and a Parameter2Java<T> that translates between eis.iilang objects and objects of type T
  * register these translators with the eis2java.translation.Translator. Usually this is done in a static code block in your Entity.
-
-### Actions
-In a similar way we define the actions available to the agents. Actions can change the state of the Environment.
->     @AsAction(name = "move")
->     public void moveDisc(int disc, int to) {
->
->         // Perform checks..
->
->         // Execute actual command.
->         game.moveDisc(disc, to);
->     }
-
-The `name` attribute within the annotation defines the name of the action as it is available to the agents. The parameters of the method define what information should be provided in order to perform the action. Make sure to check for all possible conditions (invalid parameters etc.) in order to avoid Exceptions.
 
 [Next](CreateJar) // [Outline](HowToGuide)
