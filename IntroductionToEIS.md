@@ -11,6 +11,23 @@ The picture below shows a high level view how the EIS environment interface glue
 
 ![EIS general structure](https://raw.githubusercontent.com/wiki/eishub/eis/eismodel.png)
 
+Both the EIS management and the EIS entity functionality are defined in the EnvironmentInterfaceStandard.java file.
+
+In a client-server or distributed environment, such as Blocksworld For Teams, the connection between the Adapter and your environment may be using network connections such as RMI.
+
+The connections are as follows 
+ * from agents to EIS: to enable an Agent to act and perceive in the environment
+ * from the Agent Platform to EIS: to enable manipulating the environment state
+ * from EIS to the Agent Platform: to report about new or killed agents, and state changes.
+ * from EIS to Agent: to report agents about new percepts.
+
+There are three ways to implement perceiving in an agent:
+ 1. passive sensing, where the Agent calls getAllPercepts to get the entity's current percepts
+ 2. active sensing, where the Agent first has to execute an action to trigger/enable/aim a sensor
+ 3. automatic sensing, where the entity triggers callbacks to an agent actively
+
+Passive sensing is the most common form used in environments.  
+
 ### Environment states
 An environment can be in several states (defined in [`eis.iilang.EnvironmentState`](http://www.github.com/eishub/eis/blob/master/eis/src/main/java/eis/iilang/EnvironmentState.java)), we will discuss them briefly below;
 
