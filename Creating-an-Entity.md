@@ -49,7 +49,7 @@ All percepts can get a filter. The primary use of a percept filter is to reduce 
  * **ALWAYS**: Return all percepts always. This is the default filter setting of percepts.
  * **ONCE**: Return all percepts only the first time that the agent asks for its percepts.
  * **ON_CHANGE**: Return only the percepts if something in the percepts changed. Return an empty list if nothing changed
- * ON_CHANGE_NEG: Return only the newly appeared percepts, plus not(p) for all percepts that disappeared.
+ * **ON_CHANGE_NEG**: Return only the newly appeared percepts, plus not(p) for all percepts that disappeared.
 
 ### Actions
 In a similar way we define the actions available to the agents. Actions can change the state of the Environment.
