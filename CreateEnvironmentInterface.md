@@ -65,7 +65,7 @@ What happens here is that the `reset` method is called from within the `init` me
 
 The `reset` function reads out the Parameters, which might influence the setup of the game. For the sake of clarity, we've left that specific part out from the guide (you can see it in the Hanoi repository). After everything is set, the data is passed to the constructor of the game (a new instance of `Hanoi` is made).
 
-**NB:** Please note how the new `Towers` instance is being assigned to a private variable called `game`. This allows the interface to easily perform actions within the game instance. 
+**NB:** Please note how the new `Hanoi` instance is being assigned to a private variable called `controller`. This allows the interface to easily perform actions within the game instance. 
 
 **Caution: It's important to set the state of the Environment to PAUSED at the end, the environment should not yet start before the Observers have been attached. Whenever the environment starts too soon, errors might occur.**
 
@@ -80,7 +80,7 @@ Another important method is the `kill` method; this method handles the event in 
 >         setState(EnvironmentState.KILLED);
 >     }
 
-The most important step here is to set the state of the Environment to killed. This should be the last action to execute. Close the GUI / environment before setting the state to killed.
+The most important step here is to set the state of the Environment to killed. This should be the last action to execute. Close the GUI / environment before setting the state to killed. As you can see `controller.exitGame()` is called, this method does the actual closing of the game, since this completely depends on the way the game/environment is implemented, we won't discuss this here. The sourcecode can be found in the original repository.
 
 #### Additional methods to implement
 Since we're extending `AbstractEnvironment` we need to implement two additional methods; `isSupportedByEnvironment` and `isSupportedByType`. These two methods can (for example) be implemented as following;
@@ -101,7 +101,7 @@ Since we're extending `AbstractEnvironment` we need to implement two additional 
 >         return false;
 >     }
 
-Basically what this method does, is defining what actions are supported within the Environment. In other words; it defines whether triggering a specific action (for instance, `move`) could be understood (and executed) by the environment. In the case of this example, we can see that we have one action specified, named `move`. We also see that there's another check on the size of the Parameters. This way it is ensured that upon execution of `move`, two Parameters are present.
+Basically what this method does, is defining what actions are supported within the Environment. In other words; it defines whether triggering a specific action (for instance, `move`) cans be understood (and executed) by the environment. In the case of this example, we can see that we have one action specified, named `move`. We also see that there's another check on the size of the Parameters. This way it is ensured that upon execution of `move`, two Parameters are present.
 
 *Please note: it's not required to use the same structure as in the example. Main points is to return `true` whenever an `Action` is supported, and false otherwise.* 
 
@@ -119,7 +119,7 @@ The last method is `isSupportedByType`. In the case of Hanoi, this simply return
 >     }
 
 ### Handling environment windows
-If your environment creates windows, special care should be taken when the user clicks the close button of the window. First of all, **do not exit the JVM**. Exiting the JVM will also kill the agent platform if that happens to be running on the same JVM as your environment. Second, make sure you properly close down the environment including switching to the KILLED state, closing the windows and taking care of multi-threading. 
+If your environment creates windows, special care should be taken when the user clicks the close button of the window. First of all, **do not exit the JVM**. Exiting the JVM will salso kill the agent platform if that happens to be running on the same JVM as your environment. Second, make sure you properly close down the environment including switching to the KILLED state, closing the windows and taking care of multi-threading. 
 
 Also, if your environment uses windows, it is considered user friendly to remember environment window positions and size (to avoid having a user to do this again and again when an environment is launched.)
 
