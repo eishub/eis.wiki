@@ -37,9 +37,9 @@ To be able to use the EIS framework, you need to make it available within your p
 >     </repositories>
 
 >     <dependency>
->	      <groupId>apleis</groupId>
+>	      <groupId>eishub</groupId>
 >	      <artifactId>eis</artifactId>
->	      <version>0.3</version>
+>	      <version>0.4</version>
 >     </dependency>
 
 The first section informs maven about the repository where it can locate EIS. The second section informs maven which library is needed from that repository.
