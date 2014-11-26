@@ -27,8 +27,8 @@ To be able to use the EIS framework, you need to make it available within your p
 
 >     <repositories>
 >       <repository>
->          <id>eis-releases</id>
->          <url>https://raw.github.com/eishub/eis/releases/</url>
+>          <id>eishub</id>
+>          <url>https://raw.github.com/eishub/mvn-repo/master/</url>
 >          <snapshots>
 >              <enabled>true</enabled>
 >              <updatePolicy>always</updatePolicy>
@@ -44,4 +44,4 @@ To be able to use the EIS framework, you need to make it available within your p
 
 The first section informs maven about the repository where it can locate EIS. The second section informs maven which library is needed from that repository.
 
-[Next](CreateEnvironmentInterface) [Outline](HowToGuide)
+[Next](CreateEnvironmentInterface) // [Outline](HowToGuide)
