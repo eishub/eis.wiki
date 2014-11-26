@@ -23,7 +23,7 @@ First make sure that the class `HanoiInterface` extends `AbstractEnvironment`. Y
 >     }
 
 #### The first methods to implement
-Now we need to implement a couple of methods; `init`, `reset`, `kill`. These methods control the actual Environment. `init` is used to start the Interface for the first time. It should perform all actions required to set=up an environment, and register the entities to it. `reset` should reset the environment to a start-state (think of resetting a level in a game). At last, there's the `kill` method which handles the killing of the interface. We will illustrate the use of these methods using the Hanoi interface.
+Now we need to implement a couple of methods; `init`, `reset`, `kill`. These methods control the actual Environment. `init` is used to start the Interface for the first time. It should perform all actions required to set-up an environment and register the entities to it. `reset` should reset the environment to a start-state (think of resetting a level in a game). At last, there's the `kill` method which handles the killing of the interface. We will illustrate the use of these methods using the Hanoi interface.
 
 Here's a typical init implementation. Notice that the Entity class is not yet created so you will get an error at this point.
 
@@ -53,14 +53,12 @@ What happens here is that the `reset` method is called from within the `init` me
 >         // ... [Parameters are being processed here, see the original file].
 > 
 >         // Instantiate the game.
->         if (game == null) {
->             game = new Towers("Hanoi Towers Game", start);
+>         if (controller == null) {
+>             controller = new Hanoi(start);
+              // ... [Additional actions to execute on launch].
 >         } else {
->             game.reset(start);
+>             controller.reset(start);
 >         }
-> 
->         // Make the game-window visible.
->         game.setVisible(true);
 > 
 >         setState(EnvironmentState.PAUSED);
 >     }
