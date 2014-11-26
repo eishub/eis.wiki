@@ -63,7 +63,7 @@ What happens here is that the `reset` method is called from within the `init` me
 >         setState(EnvironmentState.PAUSED);
 >     }
 
-The `reset` function reads out the Parameters, which might influence the setup of the game. For the sake of clarity, we've left that specific part out from the guide (you can see it in the Hanoi repository). After everything is set, the data is passed to the constructor of the game (a new instance of `Tower` is made).
+The `reset` function reads out the Parameters, which might influence the setup of the game. For the sake of clarity, we've left that specific part out from the guide (you can see it in the Hanoi repository). After everything is set, the data is passed to the constructor of the game (a new instance of `Hanoi` is made).
 
 **NB:** Please note how the new `Towers` instance is being assigned to a private variable called `game`. This allows the interface to easily perform actions within the game instance. 
 
@@ -73,10 +73,9 @@ Another important method is the `kill` method; this method handles the event in 
 
 >     @Override
 >     public void kill() throws ManagementException {
->         if (game != null) {
->             game.removeAll();
->             gui = null;
->             game = null;
+>         if (controller != null) {
+>             controller.exitGame();
+>             controller = null;
 >         }
 >         setState(EnvironmentState.KILLED);
 >     }
