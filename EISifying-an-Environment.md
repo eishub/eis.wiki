@@ -290,4 +290,4 @@ An environment can typically be terminated in a number of different ways:
 
 3. The agent platform can request termination using the `kill()` method.
 
-Also, don't forget to think about cases where the environment may crash for some reason. You cannot always rely on a neat termination...
+Your code may still have bugs but normally exceptions will be caught in EIS, wrapped and passed back to the platform manager to report it to the user. More troublesome (for the user) is when the environment management functions (init, start, stop, pause, kill) have bugs, particularly when the environment can not be closed anymore. It really helps the user if you can make these robust even after some detail inside your environment failed.
