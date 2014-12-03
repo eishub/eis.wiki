@@ -21,6 +21,17 @@ The connections are as follows
  * from EIS to the Agent Platform: to report about new or killed agents, and state changes.
  * from EIS to Agent: to report agents about new percepts.
 
+### Sharing the JVM
+Depending on the agent system, your environment may share the Java Virtual Machine (JVM) and
+the graphics system (Java AWT thread) with other components. At least, there will be some extra 
+java threads in the JVM where your environment runs, implementing details of EIS and managing the connection
+to the agent platform.
+
+Therefore your environment should play nice when it comes to using these shared resources. Here are a few of guidelines to keep your environment compatible :
+
+1. Terminate your environment through EIS, by removing the entities and setting the environment's run mode to KILLED. Particularly , do not kill the JVM. 
+2. Realize that calls to AWT may only be handled AFTER your code has returned control to EIS. So for example, do not call SwingUtilities.invokeAndWait (or Frame.dispose() which does the same). 
+
 ### Environment states
 An environment can be in several states (defined in [`eis.iilang.EnvironmentState`](http://www.github.com/eishub/eis/blob/master/eis/src/main/java/eis/iilang/EnvironmentState.java)), we will discuss them briefly below;
 
