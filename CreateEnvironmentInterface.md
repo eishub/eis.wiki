@@ -22,6 +22,14 @@ First make sure that the class `HanoiInterface` extends `AbstractEnvironment`. Y
 >         // Methods and stuff go here.
 >     }
 
+Your implementation must have an empty constructor (no arguments), so that an
+instance of the interface can be created without any additional requirements.
+Your environment state can stay in the EnvironmentState INITIALIZING and
+will become usable only after init(Map) is called. Do not yet register/announce
+your entities in the constructor. Usually, the environment's constructor is 
+not doing anything at all.
+
+
 #### The first methods to implement
 Now we need to implement a couple of methods; `init`, `reset`, `kill`. These methods control the actual Environment. `init` is used to start the Interface for the first time. It should perform all actions required to set-up an environment and register the entities to it. `reset` should reset the environment to a start-state (think of resetting a level in a game). At last, there's the `kill` method which handles the killing of the interface. We will illustrate the use of these methods using the Hanoi interface.
 
@@ -65,9 +73,14 @@ What happens here is that the `reset` method is called from within the `init` me
 
 The `reset` function reads out the Parameters, which might influence the setup of the game. For the sake of clarity, we've left that specific part out from the guide (you can see it in the Hanoi repository). After everything is set, the data is passed to the constructor of the game (a new instance of `Hanoi` is made).
 
+Make sure you announce new entities only when the environment is ready to handle {@link #getAllPercepts(String, String...)}.
+
 **NB:** Please note how the new `Hanoi` instance is being assigned to a private variable called `controller`. This allows the interface to easily perform actions within the game instance. 
 
+
 **Caution: It's important to set the state of the Environment to PAUSED at the end, the environment should not yet start before the Observers have been attached. Whenever the environment starts too soon, errors might occur.**
+
+
 
 Another important method is the `kill` method; this method handles the event in which the Interface must be killed. This can be exiting the game, a click on the kill button in the IDE running the Interface, etc. In this method you most likely want to take care of closing the (optional) GUI, and closing down all other elements of the environment. An example is shown below (for the Hanoi game);
 
