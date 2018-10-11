@@ -44,6 +44,8 @@ A percept can return several types of data. Most standard Java types are support
 >     @AsPercept(name = "pins")
 >     public int pins() { return controller.getPins().length; }
 
+You can also return null, meaning that there currently is no percept of the given type.
+
 #### Filter types
 All percepts can get a filter. The primary use of a percept filter is to reduce the amount of percepts that the agent receives. Particularly, to filter out percepts that stay the same over long periods of time. The following filter types are available:
 
