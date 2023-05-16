@@ -23,9 +23,9 @@ First make sure that the class `HanoiInterface` extends `AbstractEnvironment`. Y
 >     }
 
 #### The first methods to implement
-Now we need to implement a couple of methods; `init`, `reset`, `kill`. These methods control the actual Environment. `init` is used to start the Interface for the first time. It should perform all actions required to set-up an environment and register the entities to it. `reset` should reset the environment to a start-state (think of resetting a level in a game). At last, there's the `kill` method which handles the killing of the interface. We will illustrate the use of these methods using the Hanoi interface.
+Now we need to implement a couple of methods; `init` and `kill`. These methods control the actual Environment. `init` is used to start the Interface for the first time. It should perform all actions required to set up an environment and register the entities to it. The `kill` method handles the killing of the interface. We will illustrate the use of these methods using the Hanoi interface.
 
-Here's a typical init implementation. Notice that the Entity class is not yet created so you will get an error at this point.
+Here's a typical init implementation. Notice that the Entity class is not yet created, so you will get an error at this point.
 
 >     public void init(Map<String, Parameter> parameters) throws ManagementException {
 >         // Prepare the game.
@@ -39,7 +39,8 @@ Here's a typical init implementation. Notice that the Entity class is not yet cr
 >         }
 >     }
 
-What happens here is that the `reset` method is called from within the `init` method. Since we simply want Hanoi to get to its starting position, we can call `reset` to achieve that. After that the game is in its starting position, we assign an entity named `entity` to the interface. We do this by creating a new `Entity` instance, which models a controllable entity (more about this in Step 6).
+Here we also used a `reset` method which can also be used to reset the environment to a start-state (think of resetting a level in a game). 
+What happens here is that the `reset` method is called from within the `init` method. Since we simply want Hanoi to get to its starting position, we can call `reset` to achieve that. After that the game is in its starting position, we assign an entity named `entity` to the interface, which models a controllable entity (more about this in Step 6).
 
 >     public void reset(Map<String, Parameter> parameters)
 >            throws ManagementException {
@@ -69,7 +70,7 @@ The `reset` function reads out the Parameters, which might influence the setup o
 
 **Caution: It's important to set the state of the Environment to PAUSED at the end, the environment should not yet start before the Observers have been attached. Whenever the environment starts too soon, errors might occur.**
 
-Another important method is the `kill` method; this method handles the event in which the Interface must be killed. This can be exiting the game, a click on the kill button in the IDE running the Interface, etc. In this method you most likely want to take care of closing the (optional) GUI, and closing down all other elements of the environment. An example is shown below (for the Hanoi game);
+Another important method is the `kill` method; this method handles the event in which the Interface must be killed. This can be exiting the game, a click on the kill button in the IDE running the Interface, etc. In this method, you most likely want to take care of closing the (optional) GUI, and closing down all other elements of the environment. An example is shown below (for the Hanoi game);
 
 >     @Override
 >     public void kill() throws ManagementException {
