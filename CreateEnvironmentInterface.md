@@ -33,7 +33,7 @@ Here's a typical init implementation. Notice that the Entity class is not yet cr
 > 
 >         // Try creating and registering an entity.
 >         try {
->             registerEntity("entity", new Entity(game));
+>             addEntity("entity", "entity");
 >         } catch (EntityException e) {
 >             throw new ManagementException("Could not create an entity", e);
 >         }
